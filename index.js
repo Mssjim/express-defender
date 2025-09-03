@@ -27,6 +27,17 @@ function expressDefender(options = {}) {
 
         const date = new Date();
 
+        // Output
+        req.expressDefender = {
+            ip,
+            country: ipCountry.country || 'Unknown',
+            region: ipCountry.region || 'Unknown',
+            city: ipCountry.city || 'Unknown',
+            method: req.method,
+            url: req.originalUrl,
+            fromDomain,
+            isBot: allowedBots.some(bot => bot.test(userAgent))
+        };
 
         if (fromDomain && req.expressDefender.isBot) {
             if (log) console.log(`${getTime(date)} \x1b[36mAccess granted: bot - ${req.expressDefender.country}/${req.expressDefender.region} - ${ip} - ${req.method} - ${req.originalUrl}\x1b[0m`);
