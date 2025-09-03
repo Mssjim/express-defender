@@ -10,6 +10,7 @@ function expressDefender(options = {}) {
             /Slurp/i,
             /DuckDuckBot/i
         ],
+        log = true
     } = options;
 
     const getTime = date => `[${('0' + date.getHours()).slice(-2)}:${('0' + date.getMinutes()).slice(-2)}]`;
@@ -28,25 +29,31 @@ function expressDefender(options = {}) {
 
 
         if (fromDomain && req.expressDefender.isBot) {
+            if (log) console.log(`${getTime(date)} \x1b[36mAccess granted: bot - ${req.expressDefender.country}/${req.expressDefender.region} - ${ip} - ${req.method} - ${req.originalUrl}\x1b[0m`);
             return next();
         }
 
         if (isLocalhost) {
+            if (log) console.log(`${getTime(date)} \x1b[36mLocalhost - ${req.method} - ${req.originalUrl}\x1b[0m`);
             return next();
         }
 
         if (fromDomain && fromAllowedCountry) {
+            if (log) console.log(`${getTime(date)} \x1b[30;1m${req.method} - ${req.originalUrl}\x1b[0m`);
             return next();
         }
 
         if (fromDomain) {
+            if (log) console.log(`${getTime(date)} \x1b[31mAccess blocked: unauthorized country - ${req.expressDefender.country}/${req.expressDefender.region} - ${ip} - ${req.method} - ${req.originalUrl}\x1b[0m`);
             return res.status(403).send("Access not allowed from this country");
         }
 
         if (fromAllowedCountry) {
+            if (log) console.log(`${getTime(date)} \x1b[31mAccess blocked: direct IP access - ${req.expressDefender.country}/${req.expressDefender.region} - ${ip} - ${req.method} - ${req.originalUrl}\x1b[0m`);
             return res.status(403).send("Direct IP access not allowed");
         }
 
+        if (log) console.log(`${getTime(date)} \x1b[31mAccess blocked: direct IP and unauthorized country - ${req.expressDefender.country}/${req.expressDefender.region} - ${ip} - ${req.method} - ${req.originalUrl}\x1b[0m`);
         return res.status(403).send("Access allowed only from allowed countries and via the official domain");
     };
 }
