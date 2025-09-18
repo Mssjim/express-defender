@@ -13,7 +13,7 @@ function expressDefender(options = {}) {
         log = true
     } = options;
 
-    const getTime = date => `[${('0' + date.getHours()).slice(-2)}:${('0' + date.getMinutes()).slice(-2)}]`;
+    const getTime = date => `[${date.toISOString().slice(0, 10)} - ${('0' + date.getHours()).slice(-2)}:${('0' + date.getMinutes()).slice(-2)}]`;
 
     return function (req, res, next) {
         const fromDomain = allowedDomains.includes('*') || allowedDomains.some(domain =>

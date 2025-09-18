@@ -1,6 +1,6 @@
 {
   "name": "express-defender",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Express middleware to enforce domain and country-based access, blocking direct IP requests and unwanted bots.",
   "main": "index.js",
   "scripts": {

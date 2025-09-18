@@ -1,5 +1,5 @@
 const express = require('express');
-const expressDefender = require('express-defender');
+const expressDefender = require('./index');
 
 const app = express();
 
